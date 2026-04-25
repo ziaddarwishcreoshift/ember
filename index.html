@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a0908" />
+<meta name="supported-color-schemes" content="dark" />
+<title>Ember — Deal flow for the AI era</title>
+<meta name="description" content="Every investable AI tool, surfaced and summarized. A quiet signal before the fire catches." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Ember — Deal flow for the AI era" />
+<meta property="og:description" content="Every investable AI tool, surfaced and summarized. Delivered weekly." />
+<meta property="og:type" content="website" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0a0908;
+    --bg-elev: #181614;
+    --bg-elev-2: #242120;
+    --ink: #ffffff;
+    --ink-soft: #e8e3d9;
+    --ink-mute: #a39b8e;
+    --ink-faint: #6b655c;
+    --ember: #ff7a3d;
+    --ember-glow: #ffa066;
+    --ember-dim: #d65520;
+    --rule: #2e2926;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Geist', -apple-system, sans-serif;
+    --mono: 'Geist Mono', 'SF Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background: #0a0908 !important;
+  }
+
+  body {
+    background: #0a0908 !important;
+    color: #ffffff !important;
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Prevent Chrome/Android "force dark mode" from inverting our already-dark theme */
+  @media (forced-colors: none) {
+    html, body { forced-color-adjust: none; }
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Ambient ember glow, fixed behind everything */
+  .glow-bg {
+    position: fixed;
+    top: 40%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle at center, rgba(255, 107, 53, 0.15), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(40px);
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  .glow-bg-2 {
+    position: fixed;
+    top: 70%;
+    right: -15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle at center, rgba(255, 107, 53, 0.08), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(50px);
+    animation: pulse 10s ease-in-out infinite 2s;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+
+  /* Container */
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Nav */
+  nav {
+    padding: 32px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--ember);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--ember-glow), 0 0 24px rgba(255, 107, 53, 0.4);
+    animation: emberPulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes emberPulse {
+    0%, 100% { opacity: 0.7; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 18px var(--ember-glow), 0 0 36px rgba(255, 107, 53, 0.5); }
+  }
+
+  .nav-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .nav-meta span {
+    color: var(--ember);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 140px 0 100px;
+    position: relative;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ember);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.1s forwards;
+  }
+
+  .eyebrow::before {
+    content: '—— ';
+    color: var(--ink-faint);
+    letter-spacing: 0;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 112px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin-bottom: 40px;
+    max-width: 14ch;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 1s ease-out 0.3s forwards;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--ember);
+    font-weight: 500;
+  }
+
+  .hero-lead {
+    font-family: var(--serif);
+    font-size: clamp(19px, 1.8vw, 23px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 52ch;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 1s ease-out 0.5s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Waitlist form */
+  .signup {
+    display: flex;
+    gap: 0;
+    max-width: 520px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--bg-elev);
+    opacity: 0;
+    animation: fadeUp 1s ease-out 0.7s forwards;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .signup:focus-within {
+    border-color: var(--ember-dim);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+  }
+
+  .signup input {
+    flex: 1;
+    padding: 18px 22px;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 400;
+    outline: none;
+  }
+
+  .signup input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .signup button {
+    padding: 0 28px;
+    background: var(--ember);
+    color: var(--bg);
+    border: none;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .signup button:hover {
+    background: var(--ember-glow);
+    transform: translateX(1px);
+  }
+
+  .signup-meta {
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 1s ease-out 0.9s forwards;
+  }
+
+  .signup-meta .count {
+    color: var(--ember);
+  }
+
+  /* Now surfacing ticker */
+  .ticker-section {
+    padding: 80px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: rgba(28, 25, 23, 0.3);
+    margin-top: 80px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ticker-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ember);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ticker-label::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--ember);
+    border-radius: 50%;
+    animation: emberPulse 2s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--ember-glow);
+  }
+
+  .ticker {
+    display: flex;
+    gap: 48px;
+    animation: scroll 60s linear infinite;
+    width: max-content;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    min-width: 340px;
+  }
+
+  .ticker-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--ember);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px var(--ember-glow);
+  }
+
+  .ticker-name {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  .ticker-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .ticker-divider {
+    color: var(--ink-faint);
+  }
+
+  /* Sections */
+  section {
+    padding: 120px 0;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ember);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--ember-dim);
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 56px;
+    max-width: 20ch;
+    color: var(--ink);
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  /* Two-side grid */
+  .sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .side {
+    background: var(--bg-elev);
+    padding: 56px 48px;
+    position: relative;
+  }
+
+  .side-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ember);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .side h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .side h3 em {
+    font-style: italic;
+    color: var(--ember);
+  }
+
+  .side p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .side-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .side-list li {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+    padding: 14px 0;
+    border-top: 1px dashed var(--rule);
+    letter-spacing: 0.02em;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+  }
+
+  .side-list li::before {
+    content: '→';
+    color: var(--ember-dim);
+  }
+
+  /* How it works */
+  .how {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .step {
+    position: relative;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .step-num {
+    position: absolute;
+    top: -12px;
+    left: 0;
+    background: var(--bg);
+    padding-right: 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ember);
+    letter-spacing: 0.1em;
+  }
+
+  .step h4 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .step p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* Manifesto section */
+  .manifesto {
+    padding: 120px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+    position: relative;
+  }
+
+  .manifesto-text {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(26px, 3vw, 40px);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    max-width: 24ch;
+    margin: 0 auto;
+    color: var(--ink);
+  }
+
+  .manifesto-text em {
+    font-style: normal;
+    color: var(--ember);
+  }
+
+  .manifesto-attr {
+    margin-top: 40px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* Final CTA */
+  .final {
+    padding: 140px 0 80px;
+  }
+
+  .final-inner {
+    max-width: 640px;
+  }
+
+  .final h2 {
+    margin-bottom: 32px;
+  }
+
+  .final p {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 48px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 56px 0 40px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .foot-left {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  .foot-right {
+    display: flex;
+    gap: 28px;
+  }
+
+  .foot-right a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .foot-right a:hover {
+    color: var(--ember);
+  }
+
+  /* Success state */
+  .signup.success {
+    border-color: var(--ember);
+    background: rgba(255, 107, 53, 0.05);
+  }
+
+  .success-msg {
+    display: none;
+    padding: 18px 22px;
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--ember);
+    width: 100%;
+    text-align: center;
+  }
+
+  .success-msg::before {
+    content: '✓  ';
+    font-weight: 500;
+  }
+
+  .signup.success .signup-inputs { display: none; }
+  .signup.success .success-msg { display: block; }
+
+  .signup-inputs {
+    display: flex;
+    flex: 1;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .hero { padding: 100px 0 80px; }
+    .sides { grid-template-columns: 1fr; }
+    .how { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 80px 0; }
+    .wrap { padding: 0 24px; }
+  }
+
+  @media (max-width: 520px) {
+    .how { grid-template-columns: 1fr; }
+    .signup { flex-direction: column; border-radius: 2px; }
+    .signup-inputs { flex-direction: column; width: 100%; }
+    .signup input { width: 100%; }
+    .signup button { width: 100%; padding: 16px; }
+    nav { flex-direction: column; gap: 12px; align-items: flex-start; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-bg"></div>
+<div class="glow-bg-2"></div>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">
+      <div class="logo-dot"></div>
+      Ember
+    </div>
+    <div class="nav-meta">Launching Q3 2026 · <span>Waitlist open</span></div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Deal flow for the AI era</div>
+    <h1>Every investable AI tool, <em>surfaced</em> before it catches fire.</h1>
+    <p class="hero-lead">
+      Ember scans the places AI gets built — Product Hunt, GitHub, Hacker News — analyzes each new tool with AI, and delivers the week's investable signal to your inbox. For the investors hunting deals and the makers looking to be found.
+    </p>
+
+    <form class="signup" id="waitlistForm" name="waitlist" data-netlify="true">
+      <input type="hidden" name="form-name" value="waitlist">
+      <div class="signup-inputs">
+        <input type="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+        <button type="submit">Join waitlist</button>
+      </div>
+      <div class="success-msg">You're on the list. We'll be in touch.</div>
+    </form>
+    <div class="signup-meta">
+      Early access · <span class="count">127</span> on the list · No spam, one email when we launch.
+    </div>
+  </header>
+</div>
+
+<div class="ticker-section">
+  <div class="wrap">
+    <div class="ticker-label">Now surfacing</div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">Agent orchestration framework</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">dev tools · pre-revenue</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">Voice cloning API</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">infrastructure · early revenue</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">AI customer research tool</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">vertical SaaS · growing</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">Contract review copilot</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">legal tech · pre-revenue</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">AI-native CRM for solopreneurs</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">productivity · early revenue</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">Multimodal search engine</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">consumer · pre-revenue</div>
+    </div>
+    <!-- Duplicate for seamless scroll -->
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">Agent orchestration framework</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">dev tools · pre-revenue</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">Voice cloning API</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">infrastructure · early revenue</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">AI customer research tool</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">vertical SaaS · growing</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">Contract review copilot</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">legal tech · pre-revenue</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">AI-native CRM for solopreneurs</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">productivity · early revenue</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-dot"></div>
+      <div class="ticker-name">Multimodal search engine</div>
+      <span class="ticker-divider">·</span>
+      <div class="ticker-tag">consumer · pre-revenue</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="section-label">Built for both sides</div>
+    <h2>Where <em>capital</em> meets <em>builders</em>, without the intros racket.</h2>
+
+    <div class="sides">
+      <div class="side">
+        <div class="side-label">For investors</div>
+        <h3>Deal flow you'd <em>actually</em> read on a Monday.</h3>
+        <p>
+          Thesis-matched AI deal flow, curated weekly. Skip the AngelList slog, the Twitter scroll, the warm-intro lottery. Ember finds what's quietly growing before it gets loud.
+        </p>
+        <ul class="side-list">
+          <li>Filter by stage, category, and signal</li>
+          <li>Weekly edition delivered to your inbox</li>
+          <li>Maker contact when signal is strong</li>
+          <li>Historical tracking — who's heating up</li>
+        </ul>
+      </div>
+
+      <div class="side">
+        <div class="side-label">For makers</div>
+        <h3>Get found by the people <em>writing checks.</em></h3>
+        <p>
+          Shipping an AI tool? You're probably already on Ember's radar. Claim your listing, verify traction, signal what you're looking for — capital, acquisition, or partnership.
+        </p>
+        <ul class="side-list">
+          <li>Automatic discovery from public launches</li>
+          <li>Claim and verify your listing</li>
+          <li>Signal investment or acquisition intent</li>
+          <li>Featured placements for visibility</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">How it works</div>
+    <h2>An intelligence pipeline, <em>not a directory.</em></h2>
+
+    <div class="how">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Scan</h4>
+        <p>Automated discovery across Product Hunt, GitHub, Hacker News, and more. If it's shipping, we'll find it.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Analyze</h4>
+        <p>AI reads every launch: what it does, what stage it's at, what the signal looks like. Noise filtered out.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Surface</h4>
+        <p>Curated directory, searchable by thesis. Plus a weekly edition with the most investable signal of the week.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Connect</h4>
+        <p>Investors find deals matching their thesis. Makers signal what they're open to. Intros that matter.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="manifesto">
+  <div class="wrap">
+    <p class="manifesto-text">
+      The best deals don't shout. They <em>smolder</em> — until someone notices.
+    </p>
+    <div class="manifesto-attr">— The Ember thesis</div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="final">
+    <div class="final-inner">
+      <div class="section-label">Get on the list</div>
+      <h2>Be first when <em>Ember</em> opens.</h2>
+      <p>
+        Join the waitlist for early access. Investors get priority onboarding to the Pro tier. Makers get first-mover advantage on claiming listings.
+      </p>
+
+      <form class="signup" id="waitlistForm2" name="waitlist" data-netlify="true">
+        <input type="hidden" name="form-name" value="waitlist">
+        <div class="signup-inputs">
+          <input type="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+          <button type="submit">Join waitlist</button>
+        </div>
+        <div class="success-msg">You're on the list. We'll be in touch.</div>
+      </form>
+      <div class="signup-meta">
+        <span class="count">127</span> already waiting · No spam, one email at launch
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-left">© 2026 Ember · Scouting the AI era</div>
+    <div class="foot-right">
+      <a href="#">Twitter</a>
+      <a href="#">Privacy</a>
+      <a href="mailto:hi@ember.example">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('form.signup').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = form.querySelector('input[type="email"]').value;
+      if (!email) return;
+
+      try {
+        await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+      } catch (_) {}
+
+      form.classList.add('success');
+    });
+  });
+</script>
+
+</body>
+</html>
