@@ -894,14 +894,23 @@
       if (!email) return;
 
       try {
-        await fetch('/', {
+        const res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams(new FormData(form)).toString()
         });
-      } catch (_) {}
-
-      form.classList.add('success');
+        if (!res.ok) throw new Error('server');
+        form.classList.add('success');
+      } catch (_) {
+        let err = form.querySelector('.form-error');
+        if (!err) {
+          err = document.createElement('p');
+          err.className = 'form-error';
+          err.style.cssText = 'margin-top:12px;font-size:13px;color:var(--ember);font-family:var(--mono)';
+          form.after(err);
+        }
+        err.textContent = 'Something went wrong — please try again.';
+      }
     });
   });
 </script>
